@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PurchasePanel from '../../components/PurchasePanel.astro';
 import { artworks, priceLabel, type Artwork } from '../../data/artworks';
 export function getStaticPaths() {
   return artworks.map(work => ({ params: { slug: work.slug }, props: { work } }));
@@ -40,8 +41,8 @@ const images = work.slug === 'ochre-vespers-study'
         </dl>
         <p class="description">{work.description}</p>
         {work.status === 'available' && <>
-          {work.purchaseUrl ? <a class="primary" href={work.purchaseUrl}>Purchase this work →</a> : <a class="primary" href="#acquisition">Request purchase &amp; delivery →</a>}
-          <p class="delivery">Delivery is arranged individually. Applicable tax and delivery are additional; the complete total is confirmed before payment.</p>
+          <PurchasePanel title={work.title} price={work.price} painting={true} purchaseUrl={work.purchaseUrl} inquiryUrl="#acquisition" />
+          <p class="delivery">Delivery arrangements and applicable tax are confirmed before payment.</p>
           <a class="trade" href={`mailto:jason@axiomatelier.com?subject=${encodeURIComponent(`${work.title} — designer / trade inquiry`)}`}>Designer / trade inquiry</a>
         </>}
       </section>
