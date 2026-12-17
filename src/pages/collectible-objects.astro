@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PurchasePanel from '../components/PurchasePanel.astro';
+const objects = [
+ {title:'Still Horizon',price:1150,image:'/images/pieces/still-horizon.jpeg',description:'Quarter-sawn white oak side table.',madeToOrder:false},
+ {title:'Amaranth Meridian',price:185,image:'/images/pieces/IMG_8227.jpeg',description:'Purpleheart votive centerpiece.',madeToOrder:false},
+ {title:'Horizon Meridian',price:89,image:'/images/pieces/tranquil-ember-5.jpg',description:'Pair of handcrafted votive holders.',madeToOrder:true},
+ {title:'Gathered Light',price:60,image:'',description:'Four-position handcrafted votive holder.',madeToOrder:true},
+];
+---
+<BaseLayout title="Collectible Objects — Axiom Atelier" description="Individually crafted furniture and objects by Jason Deters.">
+<header class="intro"><p class="eyebrow">Furniture · Objects · One hand</p><h1>Collectible Objects</h1><p>Material, proportion, and light. Individually made in High Point, North Carolina.</p></header>
+<section class="objects" aria-label="Collectible objects available for acquisition">
+{objects.map(object=><article>{object.image ? <img src={object.image} alt={object.title+' by Axiom Atelier'} loading="lazy" /> : <p class="photo-pending">Photograph forthcoming</p>}<h2>{object.title}</h2><p>{object.description}</p><PurchasePanel title={object.title} price={object.price} madeToOrder={object.madeToOrder}/></article>)}
+</section>
+</BaseLayout>
+<style>
+.intro{padding:50px 0 35px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(40px,6vw,72px);margin:16px 0}.objects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 44px;padding-bottom:70px}article img,.photo-pending{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e9e4d9}.photo-pending{display:grid;place-items:center;margin:0;color:#62594c}h2{font-size:30px;margin:20px 0 8px}@media(max-width:700px){.objects{grid-template-columns:1fr}}
+</style>
