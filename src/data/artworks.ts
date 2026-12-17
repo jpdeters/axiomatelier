@@ -25,7 +25,7 @@ export const artworks: Artwork[] = [
     original: '/images/pieces/terra-framed.jpg', status: 'available',
   },
   {
-    cover: tectonicCover, slug: 'tectonic-restraint', title: 'Tectonic Restraint', height: 48, width: 36, price: 5100,
+    cover: tectonicCover, slug: 'tectonic-restraint', title: 'Tectonic Restraint', height: 48, width: 36, price: 5184,
     materials: 'Earth and mineral pigments, textile, carbon and mixed media on panel',
     description: 'A compressed material field is interrupted by a displaced fissure. Earth pigment, textile and carbon make the forces held within the surface visible.',
     original: '/images/pieces/tectonic-restraint-framed.jpg', status: 'available',
