@@ -1,0 +1,18 @@
+---
+interface Props { title: string; price: number; madeToOrder?: boolean; purchaseUrl?: string; painting?: boolean; inquiryUrl?: string; }
+const {title,price,madeToOrder=false,purchaseUrl,painting=false,inquiryUrl} = Astro.props;
+const money = (n:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const shipping = Math.round(price*12)/100;
+const live = import.meta.env.PUBLIC_COMMERCE_ENABLED === 'true' && !!purchaseUrl && purchaseUrl.startsWith('https://buy.stripe.com/');
+const fallback = inquiryUrl ?? 'mailto:jason@axiomatelier.com?subject='+encodeURIComponent(title+' — purchase inquiry');
+---
+<div class="purchase-panel">
+  <p class="status">{madeToOrder ? 'Made to order · 2–4 weeks before shipping' : 'Available'}</p>
+  <dl><div><dt>Retail price</dt><dd>{money(price)}</dd></div><div><dt>Shipping (12%)</dt><dd>{money(shipping)}</dd></div><div><dt>Subtotal before tax</dt><dd>{money(price+shipping)}</dd></div></dl>
+  <p class="note">Applicable sales tax is additional.</p>
+  <a class="action" href={live ? purchaseUrl : fallback} aria-label={(live ? (painting?'Acquire ':'Order '):'Inquire about ')+title}>{live ? (painting?'Acquire this work':madeToOrder?'Order yours':'Purchase') : 'Request purchase'} →</a>
+  {live && <p class="note">Secure checkout powered by Stripe. <a href={fallback}>Prefer a direct inquiry?</a></p>}
+</div>
+<style>
+.purchase-panel{font:14px/1.6 Arial,sans-serif;color:#29251f}.status,.note{font-size:13px;color:#62594c}dl{margin:12px 0}dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #cdc6b9;padding:10px 0}dd{margin:0;font-variant-numeric:tabular-nums}.action{display:block;background:#27271f;color:#faf9f6;padding:15px;text-align:center}.note a{text-decoration:underline}.action:focus-visible{outline:2px solid #755735;outline-offset:4px}
+</style>
