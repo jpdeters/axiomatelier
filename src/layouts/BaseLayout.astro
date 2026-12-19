@@ -18,6 +18,13 @@ const descriptions = {
 const description = Astro.props.description ?? descriptions[title] ??
   "Handcrafted minimalist hardwood furniture and fine geological relief art.";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const person = {"@type":"Person","@id":"https://www.latentformtheory.com/about#jason-deters","name":"Jason Deters","url":"https://www.latentformtheory.com/about","jobTitle":"Artist, designer and author","description":"Originator of Latent Form Theory and founder of Axiom Atelier.","sameAs":["https://axiomatelier.com/artist/"],"image":"https://axiomatelier.com/images/jason-deters.jpg","worksFor":{"@id":"https://axiomatelier.com/#studio"}};
+const studio = { "@type": "Organization", "@id": "https://axiomatelier.com/#studio", name: "Axiom Atelier", url: "https://axiomatelier.com/", founder: { "@id": person["@id"] } };
+const graph = [person, studio];
+if (Astro.url.pathname.replace(/\/$/, "") === "/artist") {
+  graph.push({ "@type": "ProfilePage", "@id": "https://axiomatelier.com/artist/#profile", url: "https://axiomatelier.com/artist/", mainEntity: { "@id": person["@id"] } });
+}
+const structuredData = { "@context": "https://schema.org", "@graph": graph };
 ---
 
 <html lang="en">
@@ -39,6 +46,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="description" content={description} />
 
   <link rel="canonical" href={canonicalURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <!-- Sitemap -->
   <link rel="sitemap" href="/sitemap-index.xml" />
