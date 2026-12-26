@@ -30,8 +30,8 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TMKY7LVNJK"></script>
-<script>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-TMKY7LVNJK"></script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -75,6 +75,7 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
           <a href="/available-works/">Available Works</a>
           <a href="/collections/">Collections</a>
           <a href="/artist/">Artist</a>
+          <a href="https://www.latentformtheory.com/book/" data-placement="navigation">Book</a>
           <a href="/process/">Process</a>
           <a href="/contact/">Contact</a>
         </div>
@@ -85,6 +86,7 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
             <a href="/available-works/">Available Works</a>
             <a href="/collections/">Collections</a>
             <a href="/artist/">Artist</a>
+          <a href="https://www.latentformtheory.com/book/" data-placement="navigation">Book</a>
             <a href="/process/">Process</a>
             <a href="/contact/">Contact</a>
           </div>
@@ -98,9 +100,24 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
 
     <footer class="site-footer">
       <div><a class="footer-brand" href="/">Axiom Atelier</a><p>Earth. Mineral. One hand.</p><p>High Point, North Carolina</p></div>
-      <div class="footer-links"><a href="/collections/">Collections &amp; objects</a><a href="/manifesto/">The manifesto</a><a href="https://latentformtheory.com">Latent Form Theory ↗</a><a href="mailto:jason@axiomatelier.com">jason@axiomatelier.com</a></div>
+      <div class="footer-links"><a href="/collections/">Collections &amp; objects</a><a href="/manifesto/">The manifesto</a><a href="https://latentformtheory.com">Latent Form Theory ↗</a><a href="https://www.latentformtheory.com/book/" data-placement="footer">The book ↗</a><a href="mailto:jason@axiomatelier.com">jason@axiomatelier.com</a></div>
       <p class="copyright">&copy; {new Date().getFullYear()} Axiom Atelier · Jason Deters</p>
     </footer>
+<script is:inline>
+  document.addEventListener('click', function (event) {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || typeof window.gtag !== 'function') return;
+    const url = new URL(link.href, window.location.href);
+    const host = url.hostname.replace(/^www\./, '');
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    let name;
+    if (host === 'amazon.com' && path === '/dp/B0HW2Z7NC4') name = 'book_amazon_click';
+    else if (host === 'latentformtheory.com' && path === '/book') name = 'book_details_click';
+    else if (host === 'axiomatelier.com' && path === '/available-works') name = 'available_works_click';
+    else if (host === 'axiomatelier.com' && path === '/contact') name = 'contact_page_click';
+    if (name) window.gtag('event', name, { link_placement: link.dataset.placement || 'other' });
+  });
+</script>
   </body>
 </html>
 
