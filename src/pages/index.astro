@@ -9,7 +9,13 @@ import { artworks } from '../data/artworks';
       <h1 id="arrival-title">A presence.<br />A material.<br />A singular work.</h1>
       <p>Earth and mineral pigment paintings,<br class="desktop-break" /> made by one hand in High Point, North Carolina.</p>
       <a class="underlined" href="/available-works/" data-placement="hero">View available works</a>
-      <p class="book-note"><a href="https://www.latentformtheory.com/book/" data-placement="hero">Now published: Latent Form Theory — the book ↗</a></p>
+      <div class="arrival-book" aria-label="Latent Form Theory — now published">
+        <p class="book-note">Now published: <em>Latent Form Theory</em></p>
+        <div class="book-links">
+          <a class="book-purchase" href="https://www.amazon.com/dp/B0HW2Z7NC4" data-placement="hero">Buy on Amazon →</a>
+          <a class="book-more" href="https://latentformtheory.com/book/" data-placement="hero">Explore the book</a>
+        </div>
+      </div>
     </div>
     <figure class="arrival-art">
       <a href="/works/terra/" aria-label="Discover Terra"><Image src={artworks[0].cover} width={1200} widths={[640,900,1200]} sizes="(max-width: 760px) 100vw, 50vw" format="webp" quality={90} alt="Terra, original earth and mineral pigment painting by Jason Deters" loading="eager" fetchpriority="high" /></a>
@@ -29,7 +35,7 @@ import { artworks } from '../data/artworks';
       <p><em>Latent Form Theory: The Philosophy and Practice of Essential Subtraction</em>, by Jason Deters, is now published. It examines the philosophy of art, design, and the act of making.</p>
       <div class="book-links">
         <a class="book-purchase" href="https://www.amazon.com/dp/B0HW2Z7NC4" data-placement="homepage_book">Buy on Amazon →</a>
-        <a class="underlined" href="https://www.latentformtheory.com/book/" data-placement="homepage_book">Explore the book →</a>
+        <a class="underlined" href="https://latentformtheory.com/book/" data-placement="homepage_book">Explore the book →</a>
       </div>
     </div>
   </section>
@@ -55,8 +61,8 @@ import { artworks } from '../data/artworks';
   h3 { margin:0; font-size:26px; } .work-caption span { font-size:12px; color:#756b5d; white-space:nowrap; }
   .philosophy { display:grid; grid-template-columns:1fr 1fr; gap:20px 65px; border-top:1px solid #cfc6b8; padding-block:95px; }
   .eyebrow { grid-column:1/-1; font-family:Arial,sans-serif; text-transform:uppercase; letter-spacing:.17em; font-size:11px; color:#746957; }
-  .arrival-copy .book-note { margin:28px 0 0; font-size:15px; line-height:1.5; }
-  .book-note a { text-decoration:underline; text-underline-offset:4px; }
+  .arrival-copy .book-note { margin:28px 0 12px; font-size:15px; line-height:1.5; }
+  .book-more { font-size:15px; text-decoration:underline; text-underline-offset:4px; }
   .book-purchase { display:inline-block; background:#29251f; color:#f4f1e9; border:1px solid #29251f; padding:14px 20px; font-size:13px; letter-spacing:.08em; }
   .book-purchase:hover { text-decoration:underline; }
   .book-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 24px; }

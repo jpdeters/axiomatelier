@@ -18,7 +18,7 @@ const descriptions = {
 const description = Astro.props.description ?? descriptions[title] ??
   "Handcrafted minimalist hardwood furniture and fine geological relief art.";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const person = {"@type":"Person","@id":"https://www.latentformtheory.com/about#jason-deters","name":"Jason Deters","url":"https://www.latentformtheory.com/about","jobTitle":"Artist, designer and author","description":"Originator of Latent Form Theory and founder of Axiom Atelier.","sameAs":["https://axiomatelier.com/artist/"],"image":"https://axiomatelier.com/images/jason-deters.jpg","worksFor":{"@id":"https://axiomatelier.com/#studio"}};
+const person = {"@type":"Person","@id":"https://latentformtheory.com/about#jason-deters","name":"Jason Deters","url":"https://latentformtheory.com/about","jobTitle":"Artist, designer and author","description":"Originator of Latent Form Theory and founder of Axiom Atelier.","sameAs":["https://axiomatelier.com/artist/"],"image":"https://axiomatelier.com/images/jason-deters.jpg","worksFor":{"@id":"https://axiomatelier.com/#studio"}};
 const studio = { "@type": "Organization", "@id": "https://axiomatelier.com/#studio", name: "Axiom Atelier", url: "https://axiomatelier.com/", founder: { "@id": person["@id"] } };
 const graph = [person, studio];
 if (Astro.url.pathname.replace(/\/$/, "") === "/artist") {
@@ -75,7 +75,7 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
           <a href="/available-works/">Available Works</a>
           <a href="/collections/">Collections</a>
           <a href="/artist/">Artist</a>
-          <a href="https://www.latentformtheory.com/book/" data-placement="navigation">Book</a>
+          <a href="https://latentformtheory.com/book/" data-placement="navigation">Book</a>
           <a href="/process/">Process</a>
           <a href="/contact/">Contact</a>
         </div>
@@ -86,7 +86,7 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
             <a href="/available-works/">Available Works</a>
             <a href="/collections/">Collections</a>
             <a href="/artist/">Artist</a>
-          <a href="https://www.latentformtheory.com/book/" data-placement="navigation">Book</a>
+          <a href="https://latentformtheory.com/book/" data-placement="navigation">Book</a>
             <a href="/process/">Process</a>
             <a href="/contact/">Contact</a>
           </div>
@@ -100,7 +100,7 @@ const structuredData = { "@context": "https://schema.org", "@graph": graph };
 
     <footer class="site-footer">
       <div><a class="footer-brand" href="/">Axiom Atelier</a><p>Earth. Mineral. One hand.</p><p>High Point, North Carolina</p></div>
-      <div class="footer-links"><a href="/collections/">Collections &amp; objects</a><a href="/manifesto/">The manifesto</a><a href="https://latentformtheory.com">Latent Form Theory ↗</a><a href="https://www.latentformtheory.com/book/" data-placement="footer">The book ↗</a><a href="mailto:jason@axiomatelier.com">jason@axiomatelier.com</a></div>
+      <div class="footer-links"><a href="/collections/">Collections &amp; objects</a><a href="/manifesto/">The manifesto</a><a href="https://latentformtheory.com">Latent Form Theory ↗</a><a href="https://latentformtheory.com/book/" data-placement="footer">The book ↗</a><a href="mailto:jason@axiomatelier.com">jason@axiomatelier.com</a></div>
       <p class="copyright">&copy; {new Date().getFullYear()} Axiom Atelier · Jason Deters</p>
     </footer>
 <script is:inline>
